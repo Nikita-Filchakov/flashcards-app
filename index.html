@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="box head">
+      <h1>Флеш-карточки для запоминания</h1>
+      <div class="muted">Создание колод карточек "слово - перевод" и тренировка памяти</div>
+    </header>
+
+    <div class="tabs">
+      <button type="button" id="tab-manage" class="btn btn-dark" onclick="openTab('manage')">Колоды и карточки</button>
+      <button type="button" id="tab-train" class="btn" onclick="openTab('train')">Режим тренировки</button>
+    </div>
+
+    <section id="manage-view">
+      <div class="box">
+        <h2 id="koloda-form-title">Новая колода</h2>
+        <form id="koloda-form">
+          <label for="koloda-name">Название колоды</label>
+          <input type="text" id="koloda-name" placeholder="Например: Английские слова">
+          <div class="row" style="margin-top: 10px;">
+            <button type="submit" id="koloda-submit" class="btn btn-dark">Создать колоду</button>
+            <button type="button" id="koloda-cancel" class="btn hidden" onclick="cancelKolodaEdit()">Отмена</button>
+          </div>
+          <div id="koloda-err" class="err hidden"></div>
+        </form>
+      </div>
+
+      <div class="box">
+        <h2>Мои колоды</h2>
+        <div id="kolody-list"></div>
+      </div>
+
+      <div class="box">
+        <h2 id="kart-title">Карточки колоды</h2>
+        <div id="no-koloda" class="hint">Выберите колоду выше (кнопка "Открыть"), чтобы работать с её карточками</div>
+
+        <div id="kart-work" class="hidden">
+          <form id="kart-form">
+            <h3 id="kart-form-title">Добавить карточку</h3>
+            <label for="kart-vopros">Слово</label>
+            <textarea id="kart-vopros" placeholder="Введите слово"></textarea>
+            <label for="kart-otvet">Перевод</label>
+            <textarea id="kart-otvet" placeholder="Введите перевод"></textarea>
+            <div class="row" style="margin-top: 10px;">
+              <button type="submit" id="kart-submit" class="btn btn-dark">Добавить карточку</button>
+              <button type="button" id="kart-cancel" class="btn hidden" onclick="cancelKartEdit()">Отмена</button>
+            </div>
+            <div id="kart-err" class="err hidden"></div>
+          </form>
+
+          <div class="divider">
+            <h3>Список карточек</h3>
+            <div id="kart-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train-view" class="hidden">
+      <div class="box">
+        <h2>Тренировка</h2>
+
+        <div id="tren-setup">
+          <label for="tren-select">Выберите колоду</label>
+          <select id="tren-select"></select>
+          <div class="row" style="margin-top: 10px;">
+            <button type="button" class="btn btn-dark" onclick="startTren()">Начать тренировку</button>
+          </div>
+          <div id="tren-hint" class="hint hidden" style="margin-top: 12px;"></div>
+        </div>
+
+        <div id="tren-active" class="hidden">
+  <div class="info-bar">
+    <span>Колода: <strong id="t-koloda"></strong></span>
+    <span>Пройдено: <strong id="t-projdeno">0</strong></span>
+    <span>Осталось: <strong id="t-ostalos">0</strong></span>
+  </div>
+  
+          <div class="flash-scene">
+            <div class="flash-card" id="flash-card">
+              <div class="flash-face flash-front">
+                <div id="t-povtor" class="tag hidden">Повтор ("не знаю")</div>
+                <div class="muted">слово</div>
+                <div id="t-vopros" class="flash-text"></div>
+              </div>
+
+              <div class="flash-face flash-back">
+                <div class="muted">перевод</div>
+                <div id="t-otvet" class="flash-text"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row" style="justify-content: center; margin-top: 20px;">
+            <button type="button" id="btn-show" class="btn btn-dark" onclick="showOtvet()">Показать перевод</button>
+            <button type="button" id="btn-znayu" class="btn btn-dark hidden" onclick="otvetil(true)">Знаю</button>
+            <button type="button" id="btn-neznayu" class="btn hidden" onclick="otvetil(false)">Не знаю</button>
+          </div>
+          
+          <div style="text-align: center; margin-top: 20px;">
+            <button type="button" class="btn btn-sm" onclick="resetTren()">Завершить тренировку</button>
+          </div>
+        </div>
+
+        <div id="tren-finish" class="hidden">
+          <div class="flash">
+            <h3>Тренировка завершена</h3>
+            <p>Пройдено карточек за тренировку: <strong id="f-projdeno">0</strong></p>
+            <p>Статус "знаю" в колоде: <strong id="f-procent">0%</strong></p>
+            <div class="row" style="justify-content: center;">
+              <button type="button" class="btn btn-dark" onclick="startTren()">Ещё раз</button>
+              <button type="button" class="btn" onclick="openTab('manage')">К колодам</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
